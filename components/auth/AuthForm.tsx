@@ -88,7 +88,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
 
     setIsLoading(true);
     try {
-      let redirectTo = '/operator';
+      let redirectTo = '/home';
       if (isSignup) {
         const result = await signup({ email, password });
         redirectTo = result.redirectTo;
