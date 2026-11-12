@@ -1,3 +1,5 @@
+import { migrateLegacyBrowserStorage } from "@/lib/browserStorage";
+
 export type RecordSourceType = "connected" | "manual";
 
 export type ManualAccountType =
@@ -64,6 +66,7 @@ export const MANUAL_STORAGE_KEYS = {
 } as const;
 
 export function readLocalStorageJson<T>(key: string, fallback: T): T {
+  migrateLegacyBrowserStorage();
   if (typeof window === "undefined") return fallback;
   try {
     const raw = window.localStorage.getItem(key);

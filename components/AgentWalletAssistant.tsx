@@ -173,7 +173,7 @@ export function AgentWalletAssistant() {
                     <div
                       className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${
                         msg.role === "user"
-                          ? "bg-[var(--agent-wallet-primary,#FDBA74)] text-[var(--aw-text,#111)]"
+                          ? "bg-[var(--aw-primary,#FDBA74)] text-[var(--aw-text,#111)]"
                           : "bg-[var(--aw-surface-subtle,#f5f5f5)] text-[var(--aw-text,#111)]"
                       }`}
                     >
@@ -208,12 +208,12 @@ export function AgentWalletAssistant() {
                 }}
                 placeholder="Ask me anything..."
                 disabled={loading}
-                className="flex-1 rounded-xl border border-[var(--aw-border,#e5e7eb)] bg-[var(--aw-surface-2,#fff)] px-3 py-2 text-sm placeholder-[var(--aw-text-muted,#888)] focus:outline-none focus:ring-2 focus:ring-[var(--agent-wallet-primary,#FDBA74)] disabled:opacity-50"
+                className="flex-1 rounded-xl border border-[var(--aw-border,#e5e7eb)] bg-[var(--aw-surface-2,#fff)] px-3 py-2 text-sm placeholder-[var(--aw-text-muted,#888)] focus:outline-none focus:ring-2 focus:ring-[var(--aw-primary,#FDBA74)] disabled:opacity-50"
               />
               <button
                 onClick={handleSend}
                 disabled={loading}
-                className="flex items-center justify-center rounded-xl bg-[var(--agent-wallet-primary,#FDBA74)] p-2 transition hover:opacity-90 disabled:opacity-50"
+                className="flex items-center justify-center rounded-xl bg-[var(--aw-primary,#FDBA74)] p-2 transition hover:opacity-90 disabled:opacity-50"
               >
                 <Send size={14} className="text-[var(--aw-text,#111)]" />
               </button>
@@ -224,7 +224,7 @@ export function AgentWalletAssistant() {
 
       <button
         onClick={() => setOpen(!open)}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--agent-wallet-primary,#FDBA74)] shadow-lg transition-all hover:shadow-xl hover:scale-105"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--aw-primary,#FDBA74)] shadow-lg transition-all hover:shadow-xl hover:scale-105"
         aria-label="Talk to Agent Wallet"
       >
         <span className="text-2xl">{open ? "✕" : "🐱"}</span>

@@ -52,23 +52,6 @@
   --aw-chart-positive-fill: #BBF7D0;
   --aw-chart-negative-fill: #FECDD3;
 
-  /* Agent Wallet aliases — point to aw-* vars so dashboard widgets work without inline style overrides */
-  --agent-wallet-background: var(--aw-bg);
-  --agent-wallet-card: var(--aw-surface-1);
-  --agent-wallet-secondary-surface: var(--aw-surface-subtle);
-  --agent-wallet-text: var(--aw-text);
-  --agent-wallet-text-soft: var(--aw-text-soft);
-  --agent-wallet-text-muted: var(--aw-text-muted);
-  --agent-wallet-primary: var(--aw-primary);
-  --agent-wallet-primary-hover: var(--aw-primary-strong);
-  --agent-wallet-primary-soft: var(--aw-primary-soft);
-  --agent-wallet-primary-secondary: var(--aw-primary-secondary);
-  --agent-wallet-primary-secondary-soft: var(--aw-primary-secondary-soft);
-  --agent-wallet-success: var(--aw-success);
-  --agent-wallet-warning: var(--aw-warning);
-  --agent-wallet-negative: var(--aw-danger);
-  --agent-wallet-border: var(--aw-border);
-  --agent-wallet-hover: var(--aw-surface-subtle);
 }
 
 * {

@@ -1,6 +1,7 @@
 "use client";
 
 import { Dispatch, SetStateAction, useCallback, useEffect, useRef, useState } from "react";
+import { migrateLegacyBrowserStorage } from "@/lib/browserStorage";
 
 export function useLocalStorageState<T>(
   key: string,
@@ -20,6 +21,7 @@ export function useLocalStorageState<T>(
   }, [initialValue, key]);
 
   useEffect(() => {
+    migrateLegacyBrowserStorage();
     try {
       const raw = window.localStorage.getItem(key);
       if (raw != null) {
