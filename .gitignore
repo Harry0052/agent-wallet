@@ -37,3 +37,5 @@ yarn-error.log*
 Thumbs.db
 .AppleDouble
 .LSOverride
+.claude/settings.local.json
+*.tsbuildinfo
