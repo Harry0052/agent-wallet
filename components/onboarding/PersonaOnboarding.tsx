@@ -8,7 +8,7 @@ import { completePersonaOnboarding, type PersonaData } from "@/services/persona"
 import { connectAccountsViaSupportedFlow } from "@/services/connect";
 
 interface Message {
-  role: "agent-wallet" | "user";
+  role: "assistant" | "user";
   text: string;
 }
 
@@ -180,7 +180,7 @@ export function PersonaOnboarding() {
       setIsTyping(true);
       scrollToBottom();
       setTimeout(() => {
-        setMessages((prev) => [...prev, { role: "agent-wallet", text }]);
+        setMessages((prev) => [...prev, { role: "assistant", text }]);
         setIsTyping(false);
         scrollToBottom();
         setTimeout(() => inputRef.current?.focus(), 100);
@@ -228,7 +228,7 @@ export function PersonaOnboarding() {
       const finalAnswers = { ...answers, [currentQ?.key || ""]: text };
       const fullConv = messages
         .concat([{ role: "user", text }])
-        .map((m) => `${m.role === "agent-wallet" ? "Agent Wallet" : "User"}: ${m.text}`)
+        .map((m) => `${m.role === "assistant" ? "Agent Wallet" : "User"}: ${m.text}`)
         .join("\n\n");
 
       const persona = parsePersonaFromConversation(finalAnswers, fullConv);
@@ -240,7 +240,7 @@ export function PersonaOnboarding() {
         setIsComplete(true);
         setConnectPhase("connect");
         const completionMsg = `Awesome \u2014 I've created your Agent Wallet profile${userName.current ? `, ${userName.current}` : ""}! \ud83c\udf89\n\nOne more thing \u2014 if you connect a bank account, I can show you your real balances, transactions, and spending patterns right away.\n\nYour data stays private and read-only. Agent Wallet never moves your money.`;
-        setMessages((prev) => [...prev, { role: "agent-wallet", text: completionMsg }]);
+        setMessages((prev) => [...prev, { role: "assistant", text: completionMsg }]);
         scrollToBottom();
       } catch (err) {
         setIsTyping(false);
@@ -262,7 +262,7 @@ export function PersonaOnboarding() {
       const successMsg = count === 1
         ? `Connected! I can see your account. Your dashboard will be ready with real data.`
         : `Connected! I can see ${count} accounts. Your dashboard will be ready with real data.`;
-      setMessages((prev) => [...prev, { role: "agent-wallet", text: successMsg }]);
+      setMessages((prev) => [...prev, { role: "assistant", text: successMsg }]);
       scrollToBottom();
     } catch (err) {
       // User cancelled Plaid Link or connection failed
@@ -285,7 +285,7 @@ export function PersonaOnboarding() {
   const handleSkipConnect = () => {
     setConnectPhase("skipped");
     const skipMsg = `No problem! You can always connect accounts later from Settings.\n\nIn the meantime, you can add accounts and transactions manually \u2014 everything works the same way.`;
-    setMessages((prev) => [...prev, { role: "agent-wallet", text: skipMsg }]);
+    setMessages((prev) => [...prev, { role: "assistant", text: skipMsg }]);
     scrollToBottom();
   };
 

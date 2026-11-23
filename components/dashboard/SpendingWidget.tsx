@@ -26,11 +26,11 @@ export function SpendingWidget(props: DashboardWidgetProps & { dragHandleProps?:
             <div className="flex flex-wrap items-center gap-2 text-[11px]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block h-[2px] w-3 rounded-full" style={{ backgroundColor: agentWalletTheme.primary }} />
-                <span className="text-[var(--agent-wallet-text-muted)]">This month</span>
+                <span className="text-[var(--aw-text-muted)]">This month</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block h-[2px] w-3 rounded-full" style={{ backgroundColor: agentWalletTheme.primarySoft }} />
-                <span className="text-[var(--agent-wallet-text-muted)]">Last month</span>
+                <span className="text-[var(--aw-text-muted)]">Last month</span>
               </span>
             </div>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
@@ -49,17 +49,17 @@ export function SpendingWidget(props: DashboardWidgetProps & { dragHandleProps?:
             </motion.div>
           </>
         ) : (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--agent-wallet-border)] bg-[var(--agent-wallet-card)] px-6 py-10 text-center">
-            <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[rgba(253,186,116,0.15)] text-[var(--agent-wallet-primary)]">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--aw-border)] bg-[var(--aw-surface-1)] px-6 py-10 text-center">
+            <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[rgba(253,186,116,0.15)] text-[var(--aw-primary)]">
               <Receipt size={20} />
             </div>
-            <p className="mt-4 text-sm font-semibold text-[var(--agent-wallet-text)]">Track your spending pace</p>
-            <p className="mt-1.5 max-w-[16rem] text-xs leading-5 text-[var(--agent-wallet-text-muted)]">
+            <p className="mt-4 text-sm font-semibold text-[var(--aw-text)]">Track your spending pace</p>
+            <p className="mt-1.5 max-w-[16rem] text-xs leading-5 text-[var(--aw-text-muted)]">
               Once you connect an account, Agent Wallet will compare this month's spending with last month so you can see if you're on track.
             </p>
             <Link
               href="/transactions"
-              className="mt-4 inline-flex h-9 items-center rounded-full bg-[var(--agent-wallet-primary)] px-4 text-xs font-semibold text-[var(--agent-wallet-text)] transition hover:bg-[var(--agent-wallet-primary-hover)]"
+              className="mt-4 inline-flex h-9 items-center rounded-full bg-[var(--aw-primary)] px-4 text-xs font-semibold text-[var(--aw-text)] transition hover:bg-[var(--aw-primary-strong)]"
             >
               Add a transaction
             </Link>

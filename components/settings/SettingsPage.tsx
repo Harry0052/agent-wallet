@@ -153,7 +153,7 @@ function Sidebar({
                   }}
                   className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${
                     activeSection === section.id
-                      ? "bg-[var(--agent-wallet-primary)] text-[var(--agent-wallet-text)]"
+                      ? "bg-[var(--aw-primary)] text-[var(--aw-text)]"
                       : "text-[var(--aw-text)] hover:bg-[var(--aw-surface)]"
                   }`}
                   type="button"
@@ -179,7 +179,7 @@ function Sidebar({
                   }}
                   className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${
                     activeSection === section.id
-                      ? "bg-[var(--agent-wallet-primary)] text-[var(--agent-wallet-text)]"
+                      ? "bg-[var(--aw-primary)] text-[var(--aw-text)]"
                       : "text-[var(--aw-text)] hover:bg-[var(--aw-surface)]"
                   }`}
                   type="button"
@@ -262,8 +262,8 @@ function ProfileSection({ account }: { account: AuthenticatedAccount | null }) {
             className="rounded-lg px-3 py-2 text-xs font-medium transition"
             aria-label="edit-profile"
             style={{
-              background: "var(--agent-wallet-card, #FFFCF8)",
-              border: "1px solid var(--agent-wallet-border, #F2DECC)",
+              background: "var(--aw-surface-1, #FFFCF8)",
+              border: "1px solid var(--aw-border, #F2DECC)",
               color: "var(--aw-text)",
             }}
             type="button"
@@ -287,8 +287,8 @@ function ProfileSection({ account }: { account: AuthenticatedAccount | null }) {
               onClick={saveDisplayName}
               className="rounded-lg px-3 py-1.5 text-xs font-medium transition"
               style={{
-                background: "var(--agent-wallet-primary, #FDBA74)",
-                color: "var(--agent-wallet-text, #111)",
+                background: "var(--aw-primary, #FDBA74)",
+                color: "var(--aw-text, #111)",
               }}
             >
               {savedName ? "Saved" : "Save"}
@@ -403,8 +403,8 @@ function DisplaySection() {
         onClick={saveDisplayPrefs}
         className="rounded-lg px-4 py-2 text-sm font-medium transition"
         style={{
-          background: "var(--agent-wallet-primary, #FDBA74)",
-          color: "var(--agent-wallet-text, #111)",
+          background: "var(--aw-primary, #FDBA74)",
+          color: "var(--aw-text, #111)",
         }}
       >
         {saved ? "Saved" : "Save display settings"}
@@ -497,8 +497,8 @@ function NotificationsSection() {
         onClick={savePrefs}
         className="rounded-lg px-4 py-2 text-sm font-medium transition"
         style={{
-          background: "var(--agent-wallet-primary, #FDBA74)",
-          color: "var(--agent-wallet-text, #111)",
+          background: "var(--aw-primary, #FDBA74)",
+          color: "var(--aw-text, #111)",
         }}
       >
         {saved ? "Saved" : "Save preferences"}
@@ -517,8 +517,8 @@ function NotificationsSection() {
             onClick={() => setOpenModal(true)}
             className="rounded-lg px-3 py-2 text-xs font-medium transition"
             style={{
-              background: "var(--agent-wallet-card, #FFFCF8)",
-              border: "1px solid var(--agent-wallet-border, #F2DECC)",
+              background: "var(--aw-surface-1, #FFFCF8)",
+              border: "1px solid var(--aw-border, #F2DECC)",
               color: "var(--aw-text)",
             }}
           >
@@ -565,8 +565,8 @@ function SecuritySection({
             className="rounded-lg px-3 py-2 text-xs font-medium transition"
             aria-label="change-password"
             style={{
-              background: "var(--agent-wallet-card, #FFFCF8)",
-              border: "1px solid var(--agent-wallet-border, #F2DECC)",
+              background: "var(--aw-surface-1, #FFFCF8)",
+              border: "1px solid var(--aw-border, #F2DECC)",
               color: "var(--aw-text)",
             }}
             type="button"
@@ -647,8 +647,8 @@ function GeneralSection() {
             onClick={replay}
             className="rounded-lg px-3 py-2 text-xs font-medium transition"
             style={{
-              background: "var(--agent-wallet-card, #FFFCF8)",
-              border: "1px solid var(--agent-wallet-border, #F2DECC)",
+              background: "var(--aw-surface-1, #FFFCF8)",
+              border: "1px solid var(--aw-border, #F2DECC)",
               color: "var(--aw-text)",
             }}
           >
@@ -708,8 +708,8 @@ function GeneralSection() {
         onClick={saveGeneralPrefs}
         className="rounded-lg px-4 py-2 text-sm font-medium transition"
         style={{
-          background: "var(--agent-wallet-primary, #FDBA74)",
-          color: "var(--agent-wallet-text, #111)",
+          background: "var(--aw-primary, #FDBA74)",
+          color: "var(--aw-text, #111)",
         }}
       >
         {saved ? "Saved" : "Save general settings"}
@@ -735,7 +735,7 @@ function MembersSection({ account, billing }: { account: AuthenticatedAccount | 
       <div className="space-y-4">
         <div className="flex items-center justify-between rounded-lg border border-[var(--aw-border)] p-3">
           <div className="flex items-center gap-3">
-            <div className="h-8 w-8 rounded-full bg-[var(--agent-wallet-primary)] text-center leading-8 text-[var(--agent-wallet-text)] text-sm font-semibold">
+            <div className="h-8 w-8 rounded-full bg-[var(--aw-primary)] text-center leading-8 text-[var(--aw-text)] text-sm font-semibold">
               {(account?.email ?? "?").charAt(0).toUpperCase()}
             </div>
             <div>
@@ -847,8 +847,8 @@ function PreferencesSection() {
         onClick={savePreferences}
         className="rounded-lg px-4 py-2 text-sm font-medium transition"
         style={{
-          background: "var(--agent-wallet-primary, #FDBA74)",
-          color: "var(--agent-wallet-text, #111)",
+          background: "var(--aw-primary, #FDBA74)",
+          color: "var(--aw-text, #111)",
         }}
       >
         {saved ? "Saved" : "Save preferences"}
@@ -876,8 +876,8 @@ function InstitutionsSection() {
         onClick={() => router.push("/connect")}
         className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition"
         style={{
-          background: "var(--agent-wallet-primary, #FDBA74)",
-          color: "var(--agent-wallet-text, #111)",
+          background: "var(--aw-primary, #FDBA74)",
+          color: "var(--aw-text, #111)",
         }}
       >
         <Plus size={16} />
@@ -939,8 +939,8 @@ function BillingSection({
             type="button"
             className="shrink-0 rounded-lg px-4 py-2 text-xs font-medium transition"
             style={{
-              background: "var(--agent-wallet-card, #FFFCF8)",
-              border: "1px solid var(--agent-wallet-border, #F2DECC)",
+              background: "var(--aw-surface-1, #FFFCF8)",
+              border: "1px solid var(--aw-border, #F2DECC)",
               color: "var(--aw-text)",
             }}
           >
@@ -1078,12 +1078,12 @@ function ReferralsSection({ account }: { account: AuthenticatedAccount | null })
 
       {/* Progress toward 100% tier — reads from live stats, not stale/mock data */}
       {stats ? (
-        <div className="rounded-xl border border-[var(--agent-wallet-primary,#FDBA74)]/30 bg-[rgba(253,186,116,0.08)] p-4">
+        <div className="rounded-xl border border-[var(--aw-primary,#FDBA74)]/30 bg-[rgba(253,186,116,0.08)] p-4">
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-[var(--aw-text)]">
               {stats.monthlyConversions} of 10 referrals this month
             </p>
-            <span className="rounded-full bg-[var(--agent-wallet-primary,#FDBA74)] px-2.5 py-0.5 text-xs font-bold text-[var(--aw-text)]">
+            <span className="rounded-full bg-[var(--aw-primary,#FDBA74)] px-2.5 py-0.5 text-xs font-bold text-[var(--aw-text)]">
               {stats.currentTier}
             </span>
           </div>
@@ -1092,7 +1092,7 @@ function ReferralsSection({ account }: { account: AuthenticatedAccount | null })
               className="h-full rounded-full transition-all"
               style={{
                 width: `${Math.min(100, (stats.monthlyConversions / 10) * 100)}%`,
-                backgroundColor: stats.monthlyConversions >= 10 ? 'var(--aw-success)' : 'var(--agent-wallet-primary, #FDBA74)',
+                backgroundColor: stats.monthlyConversions >= 10 ? 'var(--aw-success)' : 'var(--aw-primary, #FDBA74)',
               }}
             />
           </div>
@@ -1213,8 +1213,8 @@ function ReferralsSection({ account }: { account: AuthenticatedAccount | null })
               type="button"
               className="shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition"
               style={{
-                background: "var(--agent-wallet-primary, #FDBA74)",
-                color: "var(--agent-wallet-text, #111)",
+                background: "var(--aw-primary, #FDBA74)",
+                color: "var(--aw-text, #111)",
               }}
             >
               {copied ? "Copied!" : "Copy link"}
@@ -1242,7 +1242,7 @@ function ReferralsSection({ account }: { account: AuthenticatedAccount | null })
           onClick={() => setReferModalOpen(true)}
           className="w-full rounded-xl py-3 text-sm font-semibold transition-opacity hover:opacity-90"
           style={{
-            background: "var(--agent-wallet-primary, #FDBA74)",
+            background: "var(--aw-primary, #FDBA74)",
             color: "var(--aw-text, #111)",
           }}
         >
@@ -1266,7 +1266,7 @@ function ReferralsSection({ account }: { account: AuthenticatedAccount | null })
             onClick={() => setReferModalOpen(false)}
             className="inline-flex h-10 w-full items-center justify-center rounded-xl text-sm font-semibold transition-opacity hover:opacity-90"
             style={{
-              background: "var(--agent-wallet-primary, #FDBA74)",
+              background: "var(--aw-primary, #FDBA74)",
               color: "var(--aw-text, #111)",
             }}
           >
@@ -1491,7 +1491,7 @@ export function SettingsPage() {
 
           {/* Billing Message */}
           {billingMessage && (
-            <div className="mx-6 mt-6 rounded-xl px-4 py-3 text-sm" style={{ background: "rgba(253,186,116,0.18)", border: "1px solid var(--agent-wallet-primary, #FDBA74)", color: "var(--agent-wallet-text, #111)" }}>
+            <div className="mx-6 mt-6 rounded-xl px-4 py-3 text-sm" style={{ background: "rgba(253,186,116,0.18)", border: "1px solid var(--aw-primary, #FDBA74)", color: "var(--aw-text, #111)" }}>
               {billingMessage}
               <button type="button" onClick={() => setBillingMessage(null)} className="ml-3 text-xs underline">
                 dismiss
